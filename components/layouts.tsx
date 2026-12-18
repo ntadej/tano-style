@@ -33,7 +33,7 @@ export function ErrorLayout({
 }) {
   return (
     <>
-      <section className="container mx-auto flex flex-grow items-center px-6 py-12">
+      <section className="container mx-auto flex grow items-center px-6 py-12">
         <div className="mx-auto flex flex-col items-center text-center sm:flex-row">
           <h1 className="px-6 py-2 font-mono text-4xl text-brand-primary sm:border-r-2 sm:border-r-brand-secondary">
             {title}
@@ -42,7 +42,7 @@ export function ErrorLayout({
           {children}
         </div>
       </section>
-      <footer className="container mx-auto flex flex-shrink-0 flex-grow-0 flex-col p-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
+      <footer className="container mx-auto flex shrink-0 grow-0 flex-col p-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
         &copy; 2026 Tadej Novak
       </footer>
     </>

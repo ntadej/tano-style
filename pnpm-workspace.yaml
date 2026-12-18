@@ -8,3 +8,6 @@ peerDependencyRules:
     eslint-plugin-import>eslint: ^10
     eslint-plugin-jsx-a11y>eslint: ^10
     eslint-plugin-react>eslint: ^10
+# shortcut: @tailwindcss/typography pins postcss-selector-parser 6.0.10 (Dependabot alert); drop once typography ships a newer pin.
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser': ^6.1.5

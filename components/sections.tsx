@@ -17,10 +17,10 @@ export function Section({
   return (
     <section className="section">
       <div className="container mx-auto mt-2 p-4">
-        <h1 className="small-caps text-2xl font-bold text-zinc-800 sm:text-3xl dark:text-zinc-100">
+        <h1 className="text-2xl font-bold text-zinc-800 small-caps sm:text-3xl dark:text-zinc-100">
           {title}
         </h1>
-        <h2 className="mb-4 mt-1 text-base text-zinc-700 sm:text-lg dark:text-zinc-400">
+        <h2 className="mt-1 mb-4 text-base text-zinc-700 sm:text-lg dark:text-zinc-400">
           {subtitle}
         </h2>
 
@@ -42,12 +42,12 @@ export function Content({
       className={clsx(
         'prose prose-sm prose-zinc sm:prose-base dark:prose-invert',
         fullWidth && 'max-w-none',
-        'prose-headings:small-caps prose-headings:mb-1 prose-headings:mt-2',
+        'prose-headings:mt-2 prose-headings:mb-1 prose-headings:small-caps',
         'prose-headings:text-zinc-800 dark:prose-headings:text-zinc-100',
         'prose-a:underline prose-a:transition-all prose-a:duration-300',
-        'prose-a:dark:text-zinc-200',
+        'dark:prose-a:text-zinc-200',
         'prose-a:decoration-brand-primary prose-a:decoration-from-font',
-        'hover:prose-a:decoration-2',
+        'prose-a:hover:decoration-2',
       )}
     >
       {children}

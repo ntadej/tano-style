@@ -1,3 +1,49 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+/* Relative to this file, so sites importing it from node_modules also get these classes. */
+@source './components';
+
+/* next-themes toggles a `dark` class on <html> (was `darkMode: 'class'` in v3). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #fff1f2;
+  --color-primary-100: #ffe4e6;
+  --color-primary-200: #fecdd3;
+  --color-primary-300: #fda4af;
+  --color-primary-400: #fb7185;
+  --color-primary-500: #f43f5e;
+  --color-primary-600: #e11d48;
+  --color-primary-700: #be123c;
+  --color-primary-800: #9f1239;
+  --color-primary-900: #881337;
+  --color-primary-950: #4c0519;
+
+  --color-brand-primary: #e11d48;
+  --color-brand-secondary: #9f1239;
+
+  --color-prose-light: #3f3f46;
+  --color-prose-dark: #d4d4d8;
+
+  --font-sans:
+    var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+}
+
+/* Used by the components; sites used to get it from tailwindcss-opentype. */
+@utility small-caps {
+  font-variant-caps: small-caps;
+}
+
+@layer base {
+  /* v4 dropped the pointer cursor on buttons; keep the v3 look. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

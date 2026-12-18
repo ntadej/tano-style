@@ -40,8 +40,8 @@ export function NavHamburgerButton({ open }: { open: boolean }) {
     <DisclosureButton
       className={clsx(
         'inline-flex items-center justify-center rounded-md p-2',
-        'text-zinc-500 hover:bg-gray-100 hover:text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900 hover:dark:text-zinc-100',
-        'focus:outline-none',
+        'text-zinc-500 hover:bg-gray-100 hover:text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100',
+        'focus:outline-hidden',
         'transition-colors duration-300',
       )}
     >
@@ -71,7 +71,7 @@ export function NavDropdownItem({
           'flex items-center p-2 text-sm',
           current
             ? 'text-brand-primary'
-            : 'text-zinc-500 hover:cursor-pointer hover:bg-gray-200 hover:text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 hover:dark:text-zinc-100',
+            : 'text-zinc-500 hover:cursor-pointer hover:bg-gray-200 hover:text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100',
           'transition-colors duration-300',
         )}
         onClick={action}
@@ -98,9 +98,9 @@ export function LocaleMenu({
             ? 'text-zinc-600 hover:text-zinc-800'
             : 'text-zinc-500 hover:bg-gray-100 hover:text-zinc-700',
           !disableDark &&
-            'dark:text-zinc-300 dark:hover:bg-zinc-900 hover:dark:text-zinc-100',
+            'dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100',
           'transition-colors duration-300',
-          'focus:outline-none',
+          'focus:outline-hidden',
         )}
       >
         <span className="sr-only">Select theme</span>
@@ -117,7 +117,7 @@ export function LocaleMenu({
       >
         <MenuItems
           as="ul"
-          className="absolute right-0 z-10 mt-2 w-36 origin-top-right rounded-md bg-white py-1 shadow-lg shadow-zinc-900/5 ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-zinc-900 dark:shadow-zinc-200/5 dark:ring-zinc-200 dark:ring-opacity-5"
+          className="absolute right-0 z-10 mt-2 w-36 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 shadow-zinc-900/5 ring-black/5 focus:outline-hidden dark:bg-zinc-900 dark:shadow-zinc-200/5 dark:ring-zinc-200/5"
         >
           {localeSetup.available.map((locale) => (
             <NavDropdownItem
@@ -158,9 +158,9 @@ export function ThemeMenu({ disableDark }: { disableDark?: boolean }) {
             ? 'text-zinc-600 hover:text-zinc-800'
             : 'text-zinc-500 hover:bg-gray-100 hover:text-zinc-700',
           !disableDark &&
-            'dark:text-zinc-300 dark:hover:bg-zinc-900 hover:dark:text-zinc-100',
+            'dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100',
           'transition-colors duration-300',
-          'focus:outline-none',
+          'focus:outline-hidden',
         )}
       >
         <span className="sr-only">Select theme</span>
@@ -181,7 +181,7 @@ export function ThemeMenu({ disableDark }: { disableDark?: boolean }) {
       >
         <MenuItems
           as="ul"
-          className="absolute right-0 z-10 mt-2 w-36 origin-top-right rounded-md bg-white py-1 shadow-lg shadow-zinc-900/5 ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-zinc-900 dark:shadow-zinc-200/5 dark:ring-zinc-200 dark:ring-opacity-5"
+          className="absolute right-0 z-10 mt-2 w-36 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 shadow-zinc-900/5 ring-black/5 focus:outline-hidden dark:bg-zinc-900 dark:shadow-zinc-200/5 dark:ring-zinc-200/5"
         >
           <NavDropdownItem current={theme == 'light'} action={() => setTheme('light')}>
             <LuSun className="mr-2 block h-6 w-6" aria-hidden="true" />
@@ -225,7 +225,7 @@ export function NavigationElement({
   const className: string = clsx(
     current
       ? 'text-brand-primary'
-      : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-300 hover:dark:text-zinc-100 hover:bg-gray-100 dark:hover:bg-zinc-900',
+      : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-300 dark:hover:text-zinc-100 hover:bg-gray-100 dark:hover:bg-zinc-900',
     list && 'block',
     mobileOnly && 'sm:hidden',
     'rounded-md px-3 py-2 font-medium text-base',
@@ -265,7 +265,7 @@ export function Navigation({
   return (
     <Disclosure
       as="nav"
-      className="sticky top-0 z-10 bg-white/85 backdrop-blur backdrop-filter dark:bg-zinc-950/85"
+      className="sticky top-0 z-10 bg-white/85 backdrop-blur-sm dark:bg-zinc-950/85"
     >
       {({ open }) => (
         <>
@@ -275,9 +275,9 @@ export function Navigation({
                 <NavHamburgerButton open={open} />
               </div>
               <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-                <div className="flex flex-shrink-0 items-center">
+                <div className="flex shrink-0 items-center">
                   <span className="logo block"></span>
-                  <span className="small-caps ml-3 px-3 py-1.5 text-lg font-bold text-zinc-600 dark:text-zinc-200">
+                  <span className="ml-3 px-3 py-1.5 text-lg font-bold text-zinc-600 small-caps dark:text-zinc-200">
                     {title}
                   </span>
                 </div>
@@ -313,7 +313,7 @@ export function Navigation({
             leaveTo="transform max-h-0"
           >
             <DisclosurePanel className="overflow-hidden sm:hidden" static>
-              <div className="space-y-1 px-2 pb-3 pt-2">
+              <div className="space-y-1 px-2 pt-2 pb-3">
                 {items.map((item) => (
                   <NavigationElement
                     key={item.name}
@@ -336,7 +336,7 @@ export function Navigation({
 
 export function NavigationControls({ localeSetup }: { localeSetup?: LocaleSetup }) {
   return (
-    <nav className="absolute right-0 top-0 md:right-[50%]">
+    <nav className="absolute top-0 right-0 md:right-[50%]">
       <div className="px-3 sm:px-4">
         <div className="relative flex h-16 items-center justify-between">
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
