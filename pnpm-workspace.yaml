@@ -1,8 +1,10 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
-# shortcut: these plugins work with ESLint 10 but don't declare it yet; drop once their peer ranges include ^10
-overrides:
-  'eslint-plugin-import>eslint:peer': '^9 || ^10'
-  'eslint-plugin-jsx-a11y>eslint:peer': '^9 || ^10'
-  'eslint-plugin-react>eslint:peer': '^9 || ^10'
+# shortcut: these plugins work with ESLint 10 but don't declare it yet; drop once their peer ranges include ^10.
+# Not the ":peer" overrides pnpm suggests: Renovate's bundled pnpm can't parse that selector yet.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: ^10
+    eslint-plugin-jsx-a11y>eslint: ^10
+    eslint-plugin-react>eslint: ^10
