@@ -10,4 +10,4 @@ peerDependencyRules:
     eslint-plugin-react>eslint: ^10
 # shortcut: @tailwindcss/typography pins postcss-selector-parser 6.0.10 (Dependabot alert); drop once typography ships a newer pin.
 overrides:
-  '@tailwindcss/typography>postcss-selector-parser': ^6.1.5
+  '@tailwindcss/typography>postcss-selector-parser': ^7.0.0
